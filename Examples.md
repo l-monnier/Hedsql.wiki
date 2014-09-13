@@ -96,8 +96,38 @@ CREATE TABLE "films" (
     CONSTRAINT "con1" CHECK ("did" > 100 AND "title" <> '')
 )
 ```
-
 ## Primary key constraint
+
+Note: the "False" value after the "primary" function indicates that their is no auto-increment.
+Guess what, if this parameter is true, then it means that their is an auto-increment!
+And what about PostgreSql which has not such option but use a special data type called "serial" instead?
+Well, the integer is then considered as a serial and the output is serial so you don't need to worry about it.
+
+```
+createPrimaryKeyCol =
+    createTable "films" cols
+    where
+        cols = [
+              column "code" /++ char 5 /++ primary False
+            , column "title" /++ varchar 40
+            , column "did" /++ integer
+            , column "date_prod" /++ date
+            , column "kind" /++ varchar 10
+            ]
+```
+Result:
+
+```
+CREATE TABLE "films" (
+    "code"        char(5) PRIMARY KEY,
+    "title"       varchar(40),
+    "did"         integer,
+    "date_prod"   date,
+    "kind"        varchar(10)
+) 
+```
+
+## Primary key constraint on two columns
 
 ```
 createPrimaryKey =
