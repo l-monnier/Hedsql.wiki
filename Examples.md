@@ -1,40 +1,68 @@
-
 # SELECT statements
 
 ## Select all
 
-`selectAll = select (//*) /++ from "films"`
+    selectAll =
+            select (//*)
+        /++ from "films"
 
-Result:
+Result (for PostgreSql):
 
-`SELECT * FROM "films"`
+    SELECT * FROM "films"
 
 # CREATE statements
 
 ## Basic
 
-`createFilms = 
-    createTable "films" cols /++ constraints
+    createFilms = 
+            createTable "films" cols
+        where
+            cols = [
+                  column "code" /++ char 5
+                , column "title" /++ varchar 40
+                , column "did" /++ integer
+                , column "date_prod" /++ date
+                , column "kind" /++ varchar 10
+                ]
+
+Result:
+
+    CREATE TABLE "films" (
+        "code"        char(5),
+        "title"       varchar(40),
+        "did"         integer,
+        "date_prod"   date,
+        "kind"        varchar(10)
+    )
+
+## Check constraint on a column
+
+```
+createCheck =
+    createTable "films" cols
     where
         cols = [
               column "code" /++ char 5
             , column "title" /++ varchar 40
-            , column "did" /++ integer
+            , column "did" /++ integer /++ checkConstraint
             , column "date_prod" /++ date
             , column "kind" /++ varchar 10
             ]
-        constraints = tableConstraint "" $ uniqueT ["date_prod"]`
+        checkConstraint =
+            colConstraint "did check" $ check ("did" /> (100::Int))
+```
 
 Result:
 
-`
+```
 CREATE TABLE "films" (
     "code"        char(5),
     "title"       varchar(40),
-    "did"         integer,
+    "did"         integer CHECK ("did" > 100),
     "date_prod"   date,
     "kind"        varchar(10)
-)`
+)
+```
 
 # Disclaimer
 Those examples are directly inspired from the PostgreSQL documentation:
