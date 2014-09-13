@@ -97,6 +97,35 @@ CREATE TABLE "films" (
 )
 ```
 
+## Primary key constraint
+
+```
+createPrimaryKey =
+    createTable "films" cols /++ constraints
+    where
+        cols = [
+              column "code" /++ char 5
+            , column "title" /++ varchar 40
+            , column "did" /++ integer
+            , column "date_prod" /++ date
+            , column "kind" /++ varchar 10
+            ]
+        constraints = tableConstraint "code_title" $ primaryT ["code", "title"]
+```
+
+Result:
+
+```
+CREATE TABLE "films" (
+    "code"        char(5),
+    "title"       varchar(40),
+    "did"         integer,
+    "date_prod"   date,
+    "kind"        varchar(10),
+    CONSTRAINT code_title PRIMARY KEY("code", "title")
+)
+```
+
 # Disclaimer
 Those examples are directly inspired from the PostgreSQL documentation:
 http://www.postgresql.org/docs/9.3/static/index.html
