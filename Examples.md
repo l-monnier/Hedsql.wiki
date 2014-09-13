@@ -1,3 +1,11 @@
+Here are a few examples of what is possible to do with Hedsql. Not that Hedsql has no options for pretty print so all the results are one (long!) liners. However, for more clarity when presenting the results of a given statement, we display them as if it was a pretty print. Also, we made the choice to display them as if they where generated with the PostgreSql driver.
+
+Finally, if you want to reproduce those examples, you will need one more step than what is presented using the "toString" method.
+
+So, for example with the "Select all" example, you will need to write the following code on top:
+
+    toSqlString PostgreSql $ selectAll
+
 # SELECT statements
 
 ## Select all
@@ -6,7 +14,7 @@
             select (//*)
         /++ from "films"
 
-Result (for PostgreSql):
+Result:
 
     SELECT * FROM "films"
 
@@ -61,6 +69,31 @@ CREATE TABLE "films" (
     "did"         integer CHECK ("did" > 100),
     "date_prod"   date,
     "kind"        varchar(10)
+)
+```
+
+## Multi-checks
+
+For this example, instead of re-writting the whole query, we use our first basic example of table creation with the "createFilms" function.
+
+```
+createMultiChecks =
+    createFilms /++ con1
+    where
+        con1 =
+            tableConstraint "multi-checks" $ checkT $ "did" /> (100::Int)
+            `and`("title" /<> toValue "")
+```
+Result:
+
+```
+CREATE TABLE "films" (
+    "code"        char(5),
+    "title"       varchar(40),
+    "did"         integer,
+    "date_prod"   date,
+    "kind"        varchar(10)
+    CONSTRAINT "con1" CHECK ("did" > 100 AND "title" <> '')
 )
 ```
 
