@@ -207,6 +207,52 @@ CREATE TABLE "films" (
     "kind"        varchar(10)
 ```
 
+## Unique constraint
+
+```
+createUnique =
+    createTable "films" cols
+    where
+        cols = [
+              column "code" /++ char 5 /++ unique
+            , column "title" /++ varchar 40
+            , column "did" /++ integer
+            , column "date_prod" /++ date
+            , column "kind" /++ varchar 10
+            ]
+```
+
+Result:
+
+```
+CREATE TABLE "films" (
+    "code"        char(5) UNIQUE,
+    "title"       varchar(40),
+    "did"         integer,
+    "date_prod"   date,
+    "kind"        varchar(10)
+```
+
+## Unique constraint at the table level
+
+```
+createUniqueT driver = toSqlString driver $
+    createTable "distributors" cols /++ [tableConstraint "" $ uniqueT [name]]
+    where
+        cols = [did, name]
+        did = column "did" /++ integer
+        name = column "name" /++ varchar 40
+```
+
+Result:
+
+```
+CREATE TABLE "distributors" (
+    "did"     integer,
+    "name"    varchar(40),
+    UNIQUE("name")
+```
+
 # Disclaimer
 Those examples are directly inspired from the PostgreSQL documentation:
 http://www.postgresql.org/docs/9.3/static/index.html
