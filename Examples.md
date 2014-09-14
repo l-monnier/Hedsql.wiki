@@ -253,6 +253,33 @@ CREATE TABLE "distributors" (
     UNIQUE("name")
 ```
 
+## Foreign key
+
+```
+createForeignKey driver =
+    createTable "weather" cols
+    where
+        cols = [
+                  column "city" /++ varchar 80
+              /++ foreignKey "cities" "city"
+            , column "temp_lo" /++ integer
+            , column "temp_hi" /++ integer
+            , column "prcp" /++ integer
+            , column "date" /++ date
+            ]
+```
+Result:
+
+```
+CREATE TABLE weather (
+    city      varchar(80) references cities(city),
+    temp_lo   integer,
+    temp_hi   integer,
+    prcp      real,
+    date      date
+)
+```
+
 # Disclaimer
 Those examples are directly inspired from the PostgreSQL documentation:
 http://www.postgresql.org/docs/9.3/static/index.html
