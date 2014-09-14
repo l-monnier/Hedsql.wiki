@@ -156,6 +156,57 @@ CREATE TABLE "films" (
 )
 ```
 
+## Default value
+
+```
+createDefault =
+    createTable "films" cols
+    where
+        cols = [
+              column "code" /++ char 5
+            , column "title" /++ varchar 40 /++ defaultValue (toValue "Luso Films")
+            , column "did" /++ integer
+            , column "date_prod" /++ date
+            , column "kind" /++ varchar 10
+            ]
+```
+
+Result:
+
+```
+CREATE TABLE "films" (
+    "code"        char(5),
+    "title"       varchar(40) DEFAULT 'Luso Films',
+    "did"         integer,
+    "date_prod"   date,
+    "kind"        varchar(10)
+```
+
+## Not null constraint
+
+```
+createNotNull =
+    createTable "films" cols
+    where
+        cols = [
+              column "code" /++ char 5
+            , column "title" /++ varchar 40 /++ notNull
+            , column "did" /++ integer
+            , column "date_prod" /++ date
+            , column "kind" /++ varchar 10
+            ]
+```
+Result:
+
+```
+CREATE TABLE "films" (
+    "code"        char(5),
+    "title"       varchar(40) NOT NULL,
+    "did"         integer,
+    "date_prod"   date,
+    "kind"        varchar(10)
+```
+
 # Disclaimer
 Those examples are directly inspired from the PostgreSQL documentation:
 http://www.postgresql.org/docs/9.3/static/index.html
