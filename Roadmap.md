@@ -1,9 +1,11 @@
 # Improvements
 
-* Split the Constructor.hs file into multiple files.
-
-* Try to find a better way to organize the parsers.
+* Find a better way to organize the parsers.
 
 # Next steps
 
 * Finalization of the test suites.
+
+* Add all the tests as examples in the wiki.
+
+* Write a quick-start tutorial.
