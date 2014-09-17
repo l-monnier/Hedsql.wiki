@@ -36,3 +36,26 @@ The things to note from this example:
 * the (/++) function lets you assemble the different parts of your queries. We'll see later that it is actually much more general than that.
 * the from function takes as argument the name of the table, which is actually just one of the possible option.
 
+# Another completely different way to write a query
+
+For this query, we will use columns and table types:
+
+    myQuery =
+            select [col1, col2]
+        /++ from table1
+        /++ w (col2 'like' "Haskell, a true story")
+        where
+            col1 =   column "id"
+            col2 =   column "name"
+            table1 = table "films"
+
+Then, once again we'll convert the query to a string:
+
+    myQueryString = toSqlString PostgreSql myQuery
+
+The result string is then:
+
+    select "id", "name" from "films" where "name" LIKE 'Haskell, a true story'
+
+This example illustrated a few features:
+* since "where" is a reserved word in Haskell, the WHERE clause function is "w"
