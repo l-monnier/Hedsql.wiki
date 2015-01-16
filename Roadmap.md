@@ -37,9 +37,9 @@ When a SQL keyword is also used in Haskell, it's now followed by "_", so for exa
 
 Have the association of the different parts of the SQL query using lenses, so one can write the following:
 
-`  select ["id", "name"]`
-`& from "table1"`
-`& where_ ("id" > (1::Int))`
+`  select ["id", "name"]
+   & from "table1"
+  & where_ ("id" > (1::Int))`
 
 Where "&" is the backward function application.
 
