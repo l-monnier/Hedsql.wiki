@@ -5,7 +5,7 @@ It allows to write SQL queries in Haskell such as:
 
 which can then be translated to SQL:
 
-`SELECT 'col1' FROM 'table1'`
+`SELECT "col1" FROM "table1"`
 
 The advantages of using such library rather than raw SQL can be:
 * less mistakes as the type system will ensure that your query is somehow grammatically correct;
