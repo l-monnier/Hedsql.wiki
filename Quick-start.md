@@ -8,11 +8,11 @@ The first thing to decide is which database vendor you wish to use (MariaDB, Pos
 
 Depending on that, you will need to perform the following imports:
 
-MariaDB: [TODO]
+MariaDB: Database.Hedsql.MariaDB
 
-PostrgeSQL: [TODO]
+PostrgeSQL: Database.Hedsql.PostgreSQL
 
-SQLite: [TODO]
+SQLite: Database.Hedsql.SqLite
 
 # First query
 
