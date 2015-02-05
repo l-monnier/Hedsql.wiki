@@ -8,17 +8,23 @@ The first thing to decide is which database vendor you wish to use (MariaDB, Pos
 
 Depending on that, you will need to perform the following imports:
 
-MariaDB: Database.Hedsql.MariaDB
+MariaDB:
 
-PostrgeSQL: Database.Hedsql.PostgreSQL
+    import Database.Hedsql.MariaDB
 
-SQLite: Database.Hedsql.SqLite
+PostrgeSQL:
+
+    import Database.Hedsql.PostgreSQL
+
+SQLite:
+
+    import Database.Hedsql.SqLite
 
 # First query
 
 OK, let's start with a first basic query:
 
-    myQuery = Select a
+    myQuery :: Select a
     myQuery = select (//*) /++ from "films"
 
 Once we have a query, we need to generate a string for it using the parser of a specif vendor. Since the phantom type of our Select query is generic ("a") it can be potentially parsed by any driver as such:
