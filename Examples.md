@@ -1,10 +1,10 @@
-Here are a few examples of what is possible to do with Hedsql. Not that Hedsql has no options for pretty print so all the results are one (long!) liners. However, for more clarity when presenting the results of a given statement, we display them as if it was a pretty print. Also, we made the choice to display them as if they where generated with the PostgreSql driver.
+Here are a few examples of what is possible to do with Hedsql. Note that Hedsql has no options for pretty print so all the results are one (long!) liners (this shall change pretty soon!). For more clarity, the results of a given statement are displayed as if it was a pretty print. Also, they are displayed as if they where generated for PostgreSql.
 
-Finally, if you want to reproduce those examples, you will need one more step than what is presented using the "toString" method.
+Finally, if you want to reproduce those examples, you will need one more step than what is presented which is to use the 'parse' method.
 
 So, for example with the "Select all" example, you will need to write the following code on top:
 
-    toSqlString PostgreSql $ selectAll
+    parse selectAll
 
 # SELECT statements
 
@@ -279,13 +279,3 @@ CREATE TABLE weather (
     date      date
 )
 ```
-
-# Disclaimer
-Those examples are directly inspired from the PostgreSQL documentation:
-http://www.postgresql.org/docs/9.3/static/index.html
-
-So, since it could be considered as a modification of this documentation, here is the legal notice they ask for in their copyright, enjoy :-)
-
-"IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, EVEN IF THE UNIVERSITY OF CALIFORNIA HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-THE UNIVERSITY OF CALIFORNIA SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON AN "AS-IS" BASIS, AND THE UNIVERSITY OF CALIFORNIA HAS NO OBLIGATIONS TO PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS."
