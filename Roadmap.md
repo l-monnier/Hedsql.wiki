@@ -1,12 +1,11 @@
 # Current improvements
 
-* Development of a test-suite to remove as many bugs as possible.
-* Write a quick-start tutorial.
+* Finalize the test-suite to remove as many bugs as possible.
+* Improve quick-start tutorial.
 
 # Next steps
 
 * Perform additional tests against injection.
-* Add all the tests as examples in the wiki.
 
 # Ideas for the future
 
@@ -14,6 +13,16 @@
 * Pretty parsing option.
 
 # Achieved
+
+## 5 March 2015
+
+### Use of GADTs
+GADTs define an extra phantom type which is the SQL type of a columns or a value.
+It allows to perform static type checks of the SQL statements.
+
+### Ext module
+Functions relying on columns/values of unspecified type are now grouped in the Ext module.
+It allows the user to choose or not to stay with queries for which all values / columns have a type or not.
 
 ## 16 January 2015
 
