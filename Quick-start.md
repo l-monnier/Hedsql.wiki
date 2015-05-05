@@ -49,7 +49,7 @@ The things to note from this example:
 
 For this query, we will use columns and table types. Also, we'll precise that it can be used for SQLite only.
 
-    myQuery :: Select SqLite
+    myQuery :: Select [[Int]] SqLite
     myQuery =
             select [id, age]
         /++ from films
@@ -72,6 +72,7 @@ The result string is then:
 This example illustrated a few features:
 * since "where" is a reserved word in Haskell, the WHERE clause function is "where_"
 * as the type of myQuery is specific - SqLite - trying to parse it with another parse than the SqLite one would result in a compilation failure;
+* if all columns returned by a SELECT have the same type, then the SELECT has a precise type ([[Int]] in this case);
 * the type of the column "age" must match the one returned by the sub-query. Concretely, it means that "age" has type 'Int' and the sub-query has type Select a [Int]. So, if you would define age as:
 
     age = col "age" $ varchar 256
