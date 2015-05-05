@@ -111,3 +111,7 @@ Now, you can write queries directly using strings instead of defining tables and
 ## Language pragmas
 
 For ease of use of the extension, it is recommended to have the overloaded strings language extension deactivated.
+
+# Examples
+
+Many examples can be found in the Hedsql-test package.
