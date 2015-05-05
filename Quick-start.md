@@ -75,9 +75,9 @@ This example illustrated a few features:
 * if all columns returned by a SELECT have the same type, then the SELECT has a precise type (\[\[Int\]\] in this case);
 * the type of the column "age" must match the one returned by the sub-query. Concretely, it means that "age" has type 'Int' and the sub-query has type Select a [Int]. So, if you would define age as:
 
-    age = col "age" $ varchar 256
+    `age = col "age" $ varchar 256`
 
-Then this query would not compile anymore.
+    Then this query would not compile anymore.
 
 # Functions not available for all vendors
 Some functions are not available for all vendors. For example, SqLite does not support Lateral join. So, if you want to use it with MariaDB or PostgreSQL, you'll need to import the specific constructors. For example for PostgreSQL:
