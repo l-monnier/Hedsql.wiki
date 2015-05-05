@@ -1,12 +1,9 @@
-# Language pragmas
-
-For ease of use, it is recommended to have the overloaded strings language extension deactivate.
 
 # Imports
 
 The first thing to decide is which database vendor you wish to use (MariaDB, PostgreSQL or SQLite).
 
-Depending on that, you will need to perform the following imports:
+Depending on your choice, you will need to perform the following imports:
 
 MariaDB:
 
@@ -24,10 +21,12 @@ SQLite:
 
 OK, let's start with a first basic query:
 
-    myQuery :: Select a
-    myQuery = select (//*) /++ from "films"
+    myQuery :: Select a [[Undefined]]
+    myQuery = select (//*) /++ from (table "films")
 
-Once we have a query, we need to generate a string for it using the parser of a specif vendor. Since the phantom type of our Select query is generic ("a") it can be potentially parsed by any driver as such:
+The type of the query is a 'Select' query for any DB vendor (type a) returning multiple columns of 'Undefined' type.
+
+Once we have a query, we need to generate a string using the parser of a specif vendor. Since the phantom type of our Select query is generic ("a") it can be potentially parsed by any driver as such:
     
     sqlString :: String
     sqlString = parse myQuery
@@ -43,22 +42,23 @@ MariaDB:
     select * from `films`
 
 The things to note from this example:
-* the (/++) function lets you assemble the different parts of your queries.
-* the from function takes as argument the name of the table, which is actually just one of the possible option.
+* the (/++) function lets you assemble the different parts of your queries;
+* the from function takes as argument a table which is actually just one of the possible option (we'll see later what could be the other ones).
 
-# Another completely different way to write a query
+# Another query
 
 For this query, we will use columns and table types. Also, we'll precise that it can be used for SQLite only.
 
     myQuery :: Select SqLite
     myQuery =
-            select [col1, col2]
-        /++ from table1
-        /++ where_ (col2 'like' "Haskell, a true story")
+            select [id, age]
+        /++ from films
+        /++ where_ (age /+ 20 `in` Select age from actor)
         where
-            col1 =   column "id"
-            col2 =   column "name"
-            table1 = table "films"
+            id' = col "id" integer
+            age = col "age" integer 
+            films = table "films"
+            actor = table "actors"
 
 Then, once again we'll convert the query to a string:
     
@@ -67,27 +67,47 @@ Then, once again we'll convert the query to a string:
 
 The result string is then:
 
-    select "id", "name" from "films" where "name" LIKE 'Haskell, a true story'
+    SELECT "id", "age" FROM "films" WHERE "age" + 20 IN (SELECT "age" FROM "actors")
 
 This example illustrated a few features:
 * since "where" is a reserved word in Haskell, the WHERE clause function is "where_"
-* as the type of myQuery is specific - SqLite - trying to parse it with another parse than the SqLite one will result in a compilation failure.
+* as the type of myQuery is specific - SqLite - trying to parse it with another parse than the SqLite one would result in a compilation failure;
+* the type of the column "age" must match the one returned by the sub-query. Concretely, it means that "age" has type 'Int' and the sub-query has type Select a [Int]. So, if you would define age as:
+
+    age = col "age" $ varchar 256
+
+Then this query would not compile anymore.
 
 # Functions not available for all vendors
 Some functions are not available for all vendors. For example, SqLite does not support Lateral join. So, if you want to use it with MariaDB or PostgreSQL, you'll need to import the specific constructors. For example for PostgreSQL:
 
-    [TODO]
+    import Database.Hedsql.Drivers.PostgreSQL.Constructor
 
 When you're using such "non-universal" constructors, the types of your SQL queries cannot be generic.
 So, the following would make GHC complain:
 
-    fromLateral :: Select a
+    fromLateral :: Select [[Undefined]] a
     fromLateral =
             select (//*)
-        /++ from [toTableRef "foo", lateral subSelect "ss"]
+        /++ from [toTableRef $ table "foo", lateral subSelect "s"]
         where
             subQuery = select (//*) /++ from "bar"
 
 To make it work, if you are using PostgreSQL functions, you should have the following type:
 
-    fromLateral :: Select PostgreSQL
+    fromLateral :: Select [[Undefined]] PostgreSQL
+
+# Extensions
+
+Now that we've seen a first way to write queries, we can see another one, which makes things much faster but lead to less type safety. To use it, you need to import the following module:
+
+    import Database.Hedsql.Ext
+
+Now, you can write queries directly using strings instead of defining tables and columns:
+
+    myQuery :: Select a [[Undefined]]
+    myQuery = Select ["firstName", "lastName"] /++ from "People" /++ where_ "age" /> genQVal (18::Int)
+
+## Language pragmas
+
+For ease of use of the extension, it is recommended to have the overloaded strings language extension deactivate.
