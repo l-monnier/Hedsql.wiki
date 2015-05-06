@@ -51,7 +51,7 @@ For this query, we will use columns and table types. Also, we'll precise that it
 
     myQuery :: Select [[Int]] SqLite
     myQuery =
-            select [id, age]
+            select [id', age]
         /++ from films
         /++ where_ (age /+ intVal 20 `in_` (select age /++ from actor))
         where
