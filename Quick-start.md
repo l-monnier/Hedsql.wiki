@@ -21,7 +21,7 @@ SQLite:
 
 OK, let's start with a first basic query:
 
-    myQuery :: Select a [[Undefined]]
+    myQuery :: Select [[Undefined]] a
     myQuery = select (//*) /++ from (table "films")
 
 The type of the query is a 'Select' query for any DB vendor (type a) returning multiple columns of 'Undefined' type.
@@ -53,7 +53,7 @@ For this query, we will use columns and table types. Also, we'll precise that it
     myQuery =
             select [id, age]
         /++ from films
-        /++ where_ (age /+ 20 `in_` select age /++ from actor)
+        /++ where_ (age /+ intVal 20 `in_` (select age /++ from actor))
         where
             id' = col "id" integer
             age = col "age" integer 
@@ -79,6 +79,16 @@ This example illustrated a few features:
 
     Then this query would not compile anymore.
 
+# Wrapper
+It is sometimes useful to wrap the SQL type. The typical case is for using columns of heterogeneous types in a list. For this, you can use the 'wrap' function. For example:
+
+    myQuery :: Select [[Undefined]] a
+    myQuery =
+        select [wrap name, wrap age] /++ from (table "People")
+        where
+            name = col "name" $ varchar 256
+            age = col "age" integer
+
 # Functions not available for all vendors
 Some functions are not available for all vendors. For example, SqLite does not support Lateral join. So, if you want to use it with MariaDB or PostgreSQL, you'll need to import the specific constructors. For example for PostgreSQL:
 
@@ -90,7 +100,7 @@ So, the following would make GHC complain:
     fromLateral :: Select a [[Undefined]]
     fromLateral =
             select (//*)
-        /++ from [tableRef $ table "foo", lateral subQuery "s"]
+        /++ from [tableRef $ table "foo", lateral (wrap subQuery) "s"]
         where
             subQuery = select (//*) /++ from "bar"
 
@@ -106,7 +116,7 @@ Now that we've seen a first way to write queries, we can see another one, which 
 
 Now, you can write queries directly using strings instead of defining tables and columns:
 
-    myQuery :: Select a [[Undefined]]
+    myQuery :: Select [[Undefined]] a
     myQuery = select ["firstName", "lastName"] /++ from "People" /++ where_ ("age" /> genVal (18::Int))
 
 ## Language pragmas
