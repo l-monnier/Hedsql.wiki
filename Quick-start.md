@@ -53,7 +53,7 @@ For this query, we will use columns and table types. Also, we'll precise that it
     myQuery =
             select [id, age]
         /++ from films
-        /++ where_ (age /+ 20 `in` Select age from actor)
+        /++ where_ (age /+ 20 `in_` select age /++ from actor)
         where
             id' = col "id" integer
             age = col "age" integer 
@@ -87,10 +87,10 @@ Some functions are not available for all vendors. For example, SqLite does not s
 When you're using such "non-universal" constructors, the types of your SQL queries cannot be generic.
 So, the following would make GHC complain:
 
-    fromLateral :: Select [[Undefined]] a
+    fromLateral :: Select a [[Undefined]]
     fromLateral =
             select (//*)
-        /++ from [toTableRef $ table "foo", lateral subSelect "s"]
+        /++ from [tableRef $ table "foo", lateral subQuery "s"]
         where
             subQuery = select (//*) /++ from "bar"
 
@@ -107,7 +107,7 @@ Now that we've seen a first way to write queries, we can see another one, which 
 Now, you can write queries directly using strings instead of defining tables and columns:
 
     myQuery :: Select a [[Undefined]]
-    myQuery = Select ["firstName", "lastName"] /++ from "People" /++ where_ "age" /> genQVal (18::Int)
+    myQuery = select ["firstName", "lastName"] /++ from "People" /++ where_ ("age" /> genVal (18::Int))
 
 ## Language pragmas
 
