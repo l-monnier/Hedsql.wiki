@@ -21,8 +21,10 @@ SQLite:
 
 OK, let's start with a first basic query:
 
-    myQuery :: Select [[Undefined]] a
-    myQuery = select (//*) /++ from (table "films")
+    myQuery :: Query [[Undefined]] a
+    myQuery = do
+        select (//*)
+        from $ table "films"
 
 The type of the query is a 'Select' query for any DB vendor (type a) returning multiple columns of 'Undefined' type.
 
@@ -42,23 +44,26 @@ MariaDB:
     select * from `films`
 
 The things to note from this example:
-* the (/++) function lets you assemble the different parts of your queries;
+* the do notation is used to compose the different clauses of the query. The "Query" type is actually a State monad;
 * the from function takes as argument a table which is actually just one of the possible option (we'll see later what could be the other ones).
 
 # Another query
 
 For this query, we will use columns and table types. Also, we'll precise that it can be used for SQLite only.
 
-    myQuery :: Select [[Int]] SqLite
-    myQuery =
+    myQuery :: Query [[Int]] SqLite
+    myQuery = do
             select [id', age]
-        /++ from films
-        /++ where_ (age /+ intVal 20 `in_` (select age /++ from actor))
+            from films
+            where_ $ age /+ intVal 20 `in_` subSelect
         where
             id' = col "id" integer
             age = col "age" integer 
             films = table "films"
             actor = table "actors"
+            subSelect = do
+                select age
+                from actor
 
 Then, once again we'll convert the query to a string:
     
@@ -71,9 +76,10 @@ The result string is then:
 
 This example illustrated a few features:
 * since "where" is a reserved word in Haskell, the WHERE clause function is "where_"
-* as the type of myQuery is specific - SqLite - trying to parse it with another parse than the SqLite one would result in a compilation failure;
+* mathematical signs are preceded by a "/". So "/+" for "+" in our case.
+* as the type of myQuery is specific - SqLite - trying to parse it with another parser than the SqLite one would result in a compilation failure;
 * if all columns returned by a SELECT have the same type, then the SELECT has a precise type (\[\[Int\]\] in this case);
-* the type of the column "age" must match the one returned by the sub-query. Concretely, it means that "age" has type 'Int' and the sub-query has type Select a [Int]. So, if you would define age as:
+* the type of the column "age" must match the one returned by the sub-query. Concretely, it means that "age" has type 'Int' and the sub-query has type Select a [Int]. If you would define age as:
 
     `age = col "age" $ varchar 256`
 
@@ -82,9 +88,10 @@ This example illustrated a few features:
 # Wrapper
 It is sometimes useful to wrap the SQL type. The typical case is for using columns of heterogeneous types in a list. For this, you can use the 'wrap' function. For example:
 
-    myQuery :: Select [[Undefined]] a
-    myQuery =
-        select [wrap name, wrap age] /++ from (table "People")
+    myQuery :: Query [[Undefined]] a
+    myQuery = do
+        select [wrap name, wrap age]
+        from $ table "People"
         where
             name = col "name" $ varchar 256
             age = col "age" integer
@@ -98,26 +105,31 @@ When you're using such "non-universal" constructors, the types of your SQL queri
 So, the following would make GHC complain:
 
     fromLateral :: Select a [[Undefined]]
-    fromLateral =
+    fromLateral = do
             select (//*)
-        /++ from [tableRef $ table "foo", lateral (wrap subQuery) "s"]
+            from [tableRef $ table "foo", lateral (wrap subQuery) "s"]
         where
-            subQuery = select (//*) /++ from "bar"
+            subQuery = do
+                select (//*)
+                from "bar"
 
-To make it work, if you are using PostgreSQL functions, you should have the following type:
+To make it work, if you're using PostgreSQL functions, you should have the following type:
 
     fromLateral :: Select [[Undefined]] PostgreSQL
 
 # Extensions
 
-Now that we've seen a first way to write queries, we can see another one, which makes things much faster but lead to less type safety. To use it, you need to import the following module:
+Now that we've seen a first way to write queries, we can see another one, which makes things much faster but leads to lesser type safety. To use it, you need to import the following module:
 
     import Database.Hedsql.Ext
 
 Now, you can write queries directly using strings instead of defining tables and columns:
 
     myQuery :: Select [[Undefined]] a
-    myQuery = select ["firstName", "lastName"] /++ from "People" /++ where_ ("age" /> genVal (18::Int))
+    myQuery = do
+        select ["firstName", "lastName"]
+        from "People"
+        where_ $ "age" /> genVal (18::Int)
 
 ## Language pragmas
 
