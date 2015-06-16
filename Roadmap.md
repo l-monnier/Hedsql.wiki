@@ -1,18 +1,30 @@
 # Current improvements
-
 * Finalize the test-suite to remove as many bugs as possible.
-* Improve quick-start tutorial.
 
 # Next steps
-
+* Pretty parsing option.
+* Improve quick-start tutorial.
 * Perform additional tests against injection.
 
 # Ideas for the future
 
 * Adding new functions (support of dates, etc.)
-* Pretty parsing option.
 
 # Achieved
+
+## 16 June 2015
+Replaced composition function (/++) by a State monad for composing the different clauses of a query.
+Concretely:
+
+    myQuery :: Select [[Undefined]] a
+    myQuery = select (//*) /++ from (table "People")
+
+is now:
+
+    myQuery :: Query [[Undefined]] a
+    myQuery = do
+        select (//*)
+        from $ table "People"
 
 ## 5 March 2015
 
@@ -53,6 +65,8 @@ Have the association of the different parts of the SQL query using lenses, so on
 Where "&" is the backward function application.
 
 _This was an all nice idea, but the problem is the types when you try to compose the result of orderBy with a limit, because now orderBy function is a partially applied lens!!!_
+
+[Note 15 June 2015: finally a State monad has been used for the composition]
 
 ### Closer syntax
 
