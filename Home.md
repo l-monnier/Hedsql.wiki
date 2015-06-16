@@ -2,12 +2,12 @@ Hedsql is an EDSL (Embedded Domain-Specific Language) written in Haskell for SQL
 It allows to write SQL queries in Haskell such as:
 
     query = do
-        select "col1"`
-        from "table1"`
+        select "col1"
+        from "table1"
 
 which can then be translated to SQL:
 
-`SELECT "col1" FROM "table1"`
+    SELECT "col1" FROM "table1"
 
 The advantages of using such library rather than raw SQL can be:
 * less mistakes as the type system will ensure that your query is somehow grammatically correct and can also statically check if the types of the elements matches;
