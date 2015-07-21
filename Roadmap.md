@@ -2,7 +2,6 @@
 * Finalize the test-suite to remove as many bugs as possible.
 
 # Next steps
-* Pretty parsing option.
 * Improve quick-start tutorial.
 * Perform additional tests against injection.
 
@@ -11,6 +10,9 @@
 * Adding new functions (support of dates, etc.)
 
 # Achieved
+
+## 21 July 2015
+Pretty print implementation. Using @parseP@ function. 
 
 ## 16 June 2015
 Replaced composition function (/++) by a State monad for composing the different clauses of a query.
