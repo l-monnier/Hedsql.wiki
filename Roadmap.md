@@ -12,7 +12,7 @@
 # Achieved
 
 ## 21 July 2015
-Pretty print implementation. Using @parseP@ function. 
+Pretty print implementation using parseP function. 
 
 ## 16 June 2015
 Replaced composition function (/++) by a State monad for composing the different clauses of a query.
