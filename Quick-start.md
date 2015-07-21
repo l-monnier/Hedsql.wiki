@@ -26,7 +26,7 @@ OK, let's start with a first basic query:
         select (//*)
         from $ table "films"
 
-The type of the query is a 'Select' query for any DB vendor (type a) returning multiple columns of 'Undefined' type.
+The type of the query is a 'Query' query for any DB vendor (type a) returning multiple columns of 'Undefined' type.
 
 Once we have a query, we need to generate a string using the parser of a specif vendor. Since the phantom type of our Select query is generic ("a") it can be potentially parsed by any driver as such:
     
@@ -119,7 +119,7 @@ To make it work, if you're using PostgreSQL functions, you should have the follo
 
 # Extensions
 
-Now that we've seen a first way to write queries, we can see another one, which makes things much faster but leads to lesser type safety. To use it, you need to import the following module:
+We've seen a first way to write queries, but there's another one, which makes things much faster but leads to lesser type safety. To use it, you need to import the following module:
 
     import Database.Hedsql.Ext
 
@@ -130,6 +130,9 @@ Now, you can write queries directly using strings instead of defining tables and
         select ["firstName", "lastName"]
         from "People"
         where_ $ "age" /> genVal (18::Int)
+
+## Pretty print
+Outputs can be pretty printed using the 'parseP' function instead of 'parse'.
 
 ## Language pragmas
 
