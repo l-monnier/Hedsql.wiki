@@ -11,6 +11,16 @@
 
 # Achieved
 
+## 19 August 2016
+New syntax implementation insuring the grammatical correctness of statements.
+For example, it is not possible to write anymore a statement such as (as a FROM clause cannot be preceded by a another FROM clause):
+
+    bad =
+           select (//*)
+        |> from (table "films")
+        |> from (table "actors")
+        |> end
+
 ## 21 July 2015
 Pretty print implementation using parseP function. 
 
